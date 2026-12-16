@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal Through Time: 1G to 7G | Asmi Supkar</title>
+<meta name="claude:search" content="An interactive college project site on the evolution of mobile wireless communication from 1G to 7G, by Asmi Supkar. Explore a timeline, a live waveform for each generation, comparison charts, a download-time calculator and clearly labelled projections for 6G and 7G. Looks like a pale instrument-panel style science explainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--panel:#fff;--ink:#10222b;--mute:#4c6470;--line:#c9d8d4;--est:#0b7a75;--proj:#6b4bdb;--hi:#e8f4f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a20;--panel:#15262e;--ink:#e6f0ee;--mute:#9db4bc;--line:#2a414b;--est:#3fd0c6;--proj:#a99bff;--hi:#1b3540}}
+:root[data-theme="dark"]{--bg:#0e1a20;--panel:#15262e;--ink:#e6f0ee;--mute:#9db4bc;--line:#2a414b;--est:#3fd0c6;--proj:#a99bff;--hi:#1b3540}
+html{scroll-behavior:smooth;scroll-padding-top:56px}*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--est)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;padding:10px 20px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Bricolage Grotesque",sans-serif;margin-right:auto}nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+section{max-width:1100px;margin:0 auto;padding:64px 20px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-top:48px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--mute);max-width:46ch}.by{display:inline-block;margin-top:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-weight:600;font-size:15px}
+.scope{background:#0b1a1f;border-radius:14px;padding:12px;border:1px solid var(--line)}
+.scope canvas{width:100%;height:210px;display:block}.scope .cap{color:#a8c4c0;font-size:14px;display:flex;justify-content:space-between;gap:8px;padding:6px 4px 0}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:8px}.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.tl{display:flex;gap:0;overflow-x:auto;padding:30px 4px 14px;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:48px;border-top:2px solid var(--line)}
+.node{flex:1 0 128px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0 8px;position:relative}
+.node i{display:block;width:38px;height:38px;border-radius:50%;background:var(--panel);border:2px solid var(--est);display:grid;place-items:center;font:700 14px "Bricolage Grotesque";font-style:normal;margin-bottom:10px;position:relative}
+.node.p i{border:2px dashed var(--proj);color:var(--proj)}
+.node[aria-selected=true] i{background:var(--est);color:var(--bg)}.node.p[aria-selected=true] i{background:var(--proj);color:#fff}
+.node small{display:block;color:var(--mute);font-size:13px;line-height:1.3}.node b{font-size:15px}
+.node:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--proj);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:14px}
+.card.p{border:2px dashed var(--proj)}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--hi);color:var(--est)}.p .badge{color:var(--proj);background:transparent;border:1px solid var(--proj)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stats div{background:var(--hi);border-radius:10px;padding:10px 12px;font-size:14px}.stats b{display:block;font:700 18px "Bricolage Grotesque"}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.cols h3{font-size:18px;margin-bottom:6px}ul{margin:0;padding-left:18px}li{margin:3px 0;font-size:15.5px}
+.card .scope canvas{height:150px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button,.go{font:600 15px "IBM Plex Sans";border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:6px 16px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;font-size:15px}.bar span{height:22px;border-radius:5px;background:var(--est);min-width:3px;transition:width .5s}.bar.p span{background:repeating-linear-gradient(45deg,var(--proj) 0 6px,transparent 6px 10px);border:1px solid var(--proj)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:26px}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:14.5px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:"Bricolage Grotesque";background:var(--hi)}td:first-child{font-weight:600;color:var(--mute)}th.p,td.p{color:var(--proj);border-left:1px dashed var(--proj)}
+.calc input[type=range]{width:100%;accent-color:var(--est)}.race{display:grid;gap:6px;margin-top:14px}.race div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}.race b{font-family:"Bricolage Grotesque"}
+.warn{border-left:5px solid var(--proj);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:18px}
+ol.refs li{margin:8px 0}footer{text-align:center;color:var(--mute);padding:36px 20px 56px;border-top:1px solid var(--line);font-size:15px}
+@media(max-width:800px){.hero,.dgrid,.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.bar{grid-template-columns:36px 1fr 84px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav><b>Signal Through Time</b><a href="#timeline">Timeline</a><a href="#compare">Compare</a><a href="#race">Download race</a><a href="#horizon">6G and 7G</a><a href="#refs">References</a></nav>
+
+<section class="hero">
+<div>
+<h1>Forty years of learning to move data through air.</h1>
+<p>In 1979 a phone call needed a whole analog radio channel. Today a single 5G cell can serve a million devices. Explore how each generation, from 1G to the still-imagined 7G, changed what a wireless signal can carry.</p>
+<span class="by">A college project by Asmi Supkar</span>
+</div>
+<div class="scope" aria-label="Animated waveform that morphs through each generation">
+<canvas id="hc"></canvas>
+<div class="cap"><span id="hl">1G: analog FM</span><span>Illustration, not to scale</span></div>
+</div>
+</section>
+
+<section id="timeline">
+<h2>Pick a generation</h2>
+<p class="lead">Teal solid circles are established, standardised and deployed technologies. Violet dashed circles are projections that are still research or speculation.</p>
+<div class="tl" role="tablist" id="tl"></div>
+<div id="detail"></div>
+</section>
+
+<section id="compare">
+<h2>How they stack up</h2>
+<p class="lead">Peak data rates grew by many orders of magnitude. The bars use a log scale, because a linear scale would make 1G to 3G invisible.</p>
+<div class="tabs" id="ctabs"></div>
+<div class="bars" id="bars" aria-live="polite"></div>
+<div class="tw"><table id="tbl"></table></div>
+</section>
+
+<section id="race">
+<h2>The download race</h2>
+<p class="lead">Drag to pick a file size and see how long it would take at each generation's headline peak rate. Real speeds are usually lower, and 6G is an aspiration, not a measurement.</p>
+<div class="card calc"><label for="sz"><b id="szl"></b></label><input id="sz" type="range" min="0" max="4" value="3" step="1" aria-describedby="szl"><div class="race" id="rc"></div></div>
+</section>
+
+<section id="horizon">
+<h2>Looking ahead: 6G and 7G</h2>
+<div class="warn"><b>Projection, not fact.</b> Nothing below is a finished standard. 6G is in early standardisation. 7G has no definition, no standard and no timeline. Treat every figure as a research target.</div>
+<div class="cols" style="margin-top:0">
+<div class="card p"><span class="badge">Projected: 6G</span><h3 style="margin-top:8px">What the research targets</h3><ul><li>Frequencies from 7 to 24 GHz up into sub-terahertz bands (roughly 100 to 300 GHz).</li><li>Integrated sensing and communication, so the network also works as a radar.</li><li>AI-native networks that tune themselves.</li><li>Reconfigurable intelligent surfaces and satellite integration for wider coverage.</li><li>Peak rate aspirations near 1 Tbps and latency near 0.1 ms.</li></ul></div>
+<div class="card p"><span class="badge">Speculative: 7G</span><h3 style="margin-top:8px">What people imagine</h3><ul><li>Seamless space, air, ground and sea coverage as one network.</li><li>Brain-computer or holographic interfaces as everyday endpoints.</li><li>Far stronger on-device intelligence and energy-free sensors.</li><li>Possibly around the 2040s, though this is guesswork.</li></ul></div>
+<div class="card"><span class="badge">Established roadmap</span><h3 style="margin-top:8px">What is actually on paper</h3><ul><li>ITU published the IMT-2030 framework for 6G in 2023.</li><li>3GPP began 6G studies in Release 20, with first specifications expected around Release 21.</li><li>Commercial 6G is widely expected around 2030.</li><li>Challenges: terahertz range is short, power hungry and easily blocked.</li></ul></div>
+</div>
+</section>
+
+<section id="refs">
+<h2>References</h2>
+<ol class="refs">
+<li>ITU-R Recommendation M.1457, <i>Detailed specifications of the terrestrial radio interfaces of IMT-2000</i>. itu.int</li>
+<li>ITU-R Recommendation M.2083, <i>IMT Vision: Framework and overall objectives of the future development of IMT for 2020 and beyond</i> (2015). itu.int</li>
+<li>ITU-R Recommendation M.2160, <i>Framework and overall objectives of the future development of IMT for 2030 and beyond</i> (2023). itu.int</li>
+<li>3GPP, Release descriptions and 6G timeline. <a href="https://www.3gpp.org" target="_blank" rel="noopener">3gpp.org</a></li>
+<li>GSMA, <i>The Mobile Economy</i> and generation history reports. <a href="https://www.gsma.com" target="_blank" rel="noopener">gsma.com</a></li>
+<li>Rappaport, T. S., <i>Wireless Communications: Principles and Practice</i>, Prentice Hall.</li>
+<li>Dahlman, Parkvall and Skold, <i>5G NR: The Next Generation Wireless Access Technology</i>, Academic Press.</li>
+<li>Ericsson, <i>Mobility Report</i> (published each June and November). <a href="https://www.ericsson.com/en/reports-and-papers/mobility-report" target="_blank" rel="noopener">ericsson.com</a></li>
+</ol>
+<p style="color:var(--mute);font-size:15px">Peak rates are theoretical or target figures from standards. Real-world speeds vary with spectrum, distance and load.</p>
+</section>
+<footer>Made by <b>Asmi Supkar</b> as a college project on the evolution of wireless communication.</footer>
+
+<script>
+var G=[
+{g:'1G',y:1979,t:'Analog voice',s:'e',launch:'1979 (NTT, Japan); AMPS in the US in 1983',f:'800 to 900 MHz',r:'about 2.4 kbps',kb:0.0024,tech:'Analog FM, FDMA',
+feat:['Voice calls only','Cell-based frequency reuse','Standards: AMPS, NMT, TACS'],pro:['First true mobile telephony','Handover between cells'],con:['Poor security, easy to eavesdrop','Low capacity, bulky phones','No roaming between standards'],app:['Car phones','Early handheld mobiles']},
+{g:'2G',y:1991,t:'Digital voice and text',s:'e',launch:'1991 (GSM, Finland)',f:'900 and 1800 MHz (GSM); 850 and 1900 MHz in the Americas',r:'9.6 to 14.4 kbps (GPRS up to about 114 kbps, EDGE up to about 384 kbps)',kb:0.0144,tech:'Digital TDMA (GSM) and CDMA (IS-95)',
+feat:['Digital encryption','SMS and MMS','SIM cards and international roaming'],pro:['Clearer calls','Much better security','Higher capacity'],con:['Slow data','Poor video and web support'],app:['Text messaging','Basic email and WAP browsing','Mobile payments by SMS']},
+{g:'3G',y:2001,t:'Mobile internet arrives',s:'e',launch:'2001 (NTT DoCoMo FOMA, Japan)',f:'about 2100 MHz (UMTS core band) plus others',r:'384 kbps to 2 Mbps (HSPA up to 14.4 Mbps, HSPA+ 42 Mbps and more)',kb:2,tech:'WCDMA / UMTS, CDMA2000; packet switching',
+feat:['IMT-2000 standard','Always-on data','Video calling'],pro:['Real web access on phones','Foundation for smartphones'],con:['Battery hungry','Expensive spectrum licences','Speeds still limited'],app:['Mobile web and email','Video calls','Early app stores and GPS navigation']},
+{g:'4G',y:2009,t:'Broadband in your pocket',s:'e',launch:'2009 (first LTE networks in Stockholm and Oslo)',f:'700 MHz to 2.6 GHz, extended later',r:'ITU target 100 Mbps mobile, 1 Gbps stationary (typical 5 to 50 Mbps)',kb:100,tech:'LTE and LTE-Advanced; OFDMA, SC-FDMA, MIMO; all-IP',
+feat:['IMT-Advanced','Voice over LTE (VoLTE)','Carrier aggregation'],pro:['HD video streaming','Low latency of about 30 to 50 ms','All-IP simple core'],con:['Spectrum scarcity in cities','Not suited to massive IoT or extreme latency needs'],app:['Streaming video','Ride hailing','Social media and cloud apps']},
+{g:'5G',y:2019,t:'Fast, responsive, everywhere',s:'e',launch:'2019 (first commercial launches, e.g. South Korea)',f:'Sub-6 GHz (FR1) and mmWave 24 to 52 GHz (FR2)',r:'IMT-2020 target 20 Gbps down, 10 Gbps up',kb:20000,tech:'5G NR; massive MIMO, beamforming, network slicing',
+feat:['Three use cases: eMBB, URLLC, mMTC','Latency target of 1 ms','Up to 1 million devices per km²'],pro:['Very high speed and capacity','Ultra-low latency','Customised network slices'],con:['mmWave range is short and blocked by walls','Dense, costly infrastructure','Uneven rollout'],app:['Smart factories','Remote surgery trials','Connected vehicles','AR and cloud gaming']},
+{g:'6G',y:2030,t:'Network that senses and thinks',s:'p',launch:'Expected around 2030 (projected)',f:'7 to 24 GHz upper mid-band and sub-THz, about 100 to 300 GHz (research)',r:'aspiration near 1 Tbps (research target)',kb:1000000,tech:'Projected: AI-native air interface, ISAC, RIS, non-terrestrial networks',
+feat:['Integrated sensing and communication','Native AI','Satellite and drone integration'],pro:['Potentially microsecond-level latency','Centimetre-level positioning','Global coverage'],con:['Terahertz range and absorption','Energy use and cost','Standards not yet written'],app:['Digital twins of cities','Holographic telepresence','Autonomous swarms']},
+{g:'7G',y:2040,t:'A speculative horizon',s:'p',launch:'No date; 2040s is a guess',f:'Undefined',r:'Undefined',kb:null,tech:'Speculative: space-air-ground-sea integration, brain-machine interfaces',
+feat:['No standard exists','Concepts only'],pro:['Imagined: truly seamless global coverage'],con:['No technical definition','No timeline, no body working on it'],app:['Pure speculation: immersive sensory internet','Brain-linked devices']}];
+var el=function(i){return document.getElementById(i)},cur=3;
+// waveform
+function wv(x,t,i){var k;switch(i){
+case 0:return .7*Math.sin(x*.03+2.5*Math.sin(x*.004+t));
+case 1:return .7*Math.tanh(4*Math.sin(x*.025+t));
+case 2:return (Math.sin(x*.05+t)+Math.sin(x*.13-t*1.3)+Math.sin(x*.31+t*.7)+Math.sin(x*.77-t))/4.2;
+case 3:var s=0;for(k=1;k<=8;k++)s+=Math.sin(x*.02*k+t*k+k)/k;return s*.3;
+case 4:return .75*Math.sin(x*.12+t*3)*(.15+.85*Math.pow(.5+.5*Math.sin(x*.012-t),4));
+case 5:return .5*Math.sin(x*.25+t*4)+.3*Math.sin(x*.035+t)*Math.sin(x*.6);
+default:return .45*Math.sin(x*.4+t*5)+.3*Math.sin(x*.05+t*2)}}
+function draw(c,i,t){var d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=w*d){c.width=w*d;c.height=h*d}
+var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;
+for(var a=1;a<8;a++){x.beginPath();x.moveTo(a*w/8,0);x.lineTo(a*w/8,h);x.stroke()}for(a=1;a<4;a++){x.beginPath();x.moveTo(0,a*h/4);x.lineTo(w,a*h/4);x.stroke()}
+x.strokeStyle=G[i].s=='p'?'#a99bff':'#3fe0d2';x.lineWidth=2.2;x.setLineDash(i==6?[7,6]:[]);x.beginPath();
+for(var p=0;p<=w;p+=2){var y=h/2-wv(p,t,i)*h*.42;p?x.lineTo(p,y):x.moveTo(p,y)}x.stroke()}
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hi=0,T=0,last=0;
+function frame(n){T=n/1000;if(n-last>3000){last=n;hi=(hi+1)%7;el('hl').textContent=G[hi].g+': '+G[hi].t}
+draw(el('hc'),hi,T);var d=el('dc');if(d)draw(d,cur,T);if(!rm)requestAnimationFrame(frame)}
+// timeline + detail
+function li(a){return '<ul>'+a.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'}
+function show(i){cur=i;var g=G[i];[].forEach.call(document.querySelectorAll('.node'),function(n,k){n.setAttribute('aria-selected',k==i)});
+el('detail').innerHTML='<div class="card '+g.s+'"><span class="badge">'+(g.s=='e'?'Established technology':g.g=='6G'?'Projection':'Speculation')+'</span><h3 style="font-size:32px;margin-top:8px">'+g.g+': '+g.t+'</h3>'
++'<div class="dgrid"><div><div class="stats"><div><b>'+g.launch.split(' (')[0]+'</b>Launch</div><div><b>'+g.f.split(';')[0].split(' (')[0]+'</b>Frequencies</div><div><b>'+g.r.split(' (')[0]+'</b>Data rate</div></div><p><b>Launch:</b> '+g.launch+'</p><p><b>Frequencies:</b> '+g.f+'</p><p><b>Data rate:</b> '+g.r+'</p><p><b>Technology:</b> '+g.tech+'</p></div>'
++'<div class="scope"><canvas id="dc"></canvas><div class="cap"><span>Waveform sketch for '+g.g+'</span><span>'+(g.s=='p'?'Conceptual':'Illustrative')+'</span></div></div></div>'
++'<div class="cols"><div><h3>Key features</h3>'+li(g.feat)+'</div><div><h3>Advantages</h3>'+li(g.pro)+'</div><div><h3>Limitations</h3>'+li(g.con)+'</div></div>'
++'<div style="margin-top:18px"><h3 style="font-size:18px">'+(g.s=='e'?'Real-world applications':'Imagined applications')+'</h3>'+li(g.app)+'</div></div>';
+if(rm)draw(el('dc'),i,0)}
+el('tl').innerHTML=G.map(function(g,i){return '<button class="node '+g.s+'" role="tab" onclick="show('+i+')"><i>'+g.g+'</i><b>'+(g.s=='p'?'~':'')+g.y+'</b><small>'+g.t+'</small></button>'}).join('');
+// compare
+var M=[['Era','y'],['Peak rate','r'],['Frequencies','f'],['Technology','tech']];
+el('tbl').innerHTML='<tr><th>Feature</th>'+G.map(function(g){return '<th class="'+g.s+'">'+g.g+(g.s=='p'?' (projected)':'')+'</th>'}).join('')+'</tr>'
++[['First launch','launch'],['Frequencies','f'],['Peak data rate','r'],['Core technology','tech'],['Main use','t']].map(function(r){return '<tr><td>'+r[0]+'</td>'+G.map(function(g){return '<td class="'+g.s+'">'+g[r[1]]+'</td>'}).join('')+'</tr>'}).join('');
+function fmt(k){return k>=1e6?(k/1e6)+' Tbps':k>=1e3?(k/1e3)+' Mbps':k>=1?k+' kbps':k+' kbps'}
+function rate(k){return k>=1e6?k/1e6+' Tbps':k>=1e3?(k/1e3)+' Mbps':k+' kbps'}
+function bars(){var mx=Math.log10(1e9),h='';G.forEach(function(g){if(g.kb==null){h+='<div class="bar p"><b>'+g.g+'</b><em style="color:var(--mute)">Undefined: no rate has been proposed</em><span style="width:0"></span></div>';return}
+var kb=g.kb*1000;var bps=g.kb*1000;var w=Math.max(1,(Math.log10(bps)/Math.log10(1e12))*100);
+var lab=bps>=1e12?'1 Tbps':bps>=1e9?(bps/1e9)+' Gbps':bps>=1e6?(bps/1e6)+' Mbps':(bps/1e3)+' kbps';
+h+='<div class="bar '+g.s+'"><b>'+g.g+'</b><span style="width:'+w+'%"></span><em style="font-style:normal">'+lab+'</em></div>'});el('bars').innerHTML=h}
+el('ctabs').innerHTML='<span style="color:var(--mute);font-size:15px">Peak rate on a log scale. Dashed bars are projections.</span>';bars();
+// race
+var S=[['10 MB song',10],['100 MB app',100],['1 GB game update',1000],['2 GB film',2000],['50 GB game',50000]];
+function dur(s){if(s<1)return (s*1000<1?'<1 ms':Math.round(s*1000)+' ms');if(s<60)return s.toFixed(s<10?1:0)+' s';if(s<3600)return Math.round(s/60)+' min';if(s<86400)return (s/3600).toFixed(1)+' h';return (s/86400).toFixed(1)+' days'}
+function race(){var f=S[el('sz').value];el('szl').textContent=f[0];el('rc').innerHTML=G.filter(function(g){return g.kb}).map(function(g){var s=f[1]*8e6/(g.kb*1000),w=Math.max(2,100-Math.log10(s*1000+1)*14);
+return '<div><b>'+g.g+'</b><span style="display:flex;gap:10px;align-items:center"><span style="height:18px;border-radius:5px;width:'+w+'%;background:'+(g.s=='p'?'var(--proj)':'var(--est)')+';opacity:'+(g.s=='p'?.6:1)+'"></span><span style="font-size:14px;white-space:nowrap">'+dur(s)+(g.s=='p'?' (target)':'')+'</span></span></div>'}).join('')}
+el('sz').oninput=race;race();show(3);
+if(!rm)requestAnimationFrame(frame);else{draw(el('hc'),0,0)}
+window.addEventListener('resize',function(){draw(el('hc'),hi,T);if(el('dc'))draw(el('dc'),cur,T)});
+</script>
+</body>
+</html>
